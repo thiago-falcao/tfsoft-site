@@ -15,7 +15,7 @@
 
         * { box-sizing: border-box; }
 
-        /* Ativa o deslizamento suave para links internos (como o menu Contato) */
+        /* Ativa o deslizamento suave para links internos */
         html { scroll-behavior: smooth; }
 
         body {
@@ -26,6 +26,12 @@
             color: #333;
             line-height: 1.6;
             overflow-x: hidden;
+        }
+
+        /* --- COMPENSAÇÃO DO CABEÇALHO FIXO --- */
+        /* Diz ao navegador para parar de rolar 100px antes, deixando o título visível */
+        section[id], footer[id] {
+            scroll-margin-top: 100px; 
         }
 
         /* --- CABEÇALHO --- */
@@ -207,8 +213,8 @@
         <h1>TFSoft</h1>
         <nav>
             <a href="/">Início</a>
-            <a href="/servicos">Serviços</a>
-            <a href="#contato">Contato</a>
+            <a href="/#servicos">Serviços</a>
+            <a href="/#contato">Contato</a>
         </nav>
     </header>
 
@@ -218,12 +224,12 @@
         <a href="https://wa.me/5511999999999" class="btn-whatsapp" target="_blank">📱 Falar no WhatsApp</a>
     </section>
 
-    <section class="container">
-        <h2>O que fazemos</h2>
+    <section class="container" id="servicos">
+        <h2>Criamos aplicações em diferentes plataformas com diversas tecnologias para atender às suas necessidades específicas</h2>
         <div class="services-grid">
-            <div class="card"><h3>💻 Web</h3><p>Sistemas robustos.</p></div>
-            <div class="card"><h3>📱 Mobile</h3><p>Apps nativos.</p></div>
-            <div class="card"><h3>⚙️ API</h3><p>Integrações.</p></div>
+            <div class="card"><h3>💻 Aplicações Web</h3><p>Sistemas robustos baseados na nuvem para atender as suas necessidades.</p></div>
+            <div class="card"><h3>📱 Aplicações Mobile</h3><p>Construção de aplicativos para celulares e tablets.</p></div>
+            <div class="card"><h3>⚙️ Agentes com IA</h3><p>Projetos com agentes de IA para automatização de tarefas e atendimento de clientes.</p></div>
         </div>
     </section>
 
