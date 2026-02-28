@@ -110,21 +110,21 @@
             overflow-x: auto;
             padding: 40px 0;
             scroll-behavior: smooth;
-            scrollbar-width: none; /* Esconde barra no Firefox */
+            scrollbar-width: none;
             width: 100%;
         }
-        .carousel-container::-webkit-scrollbar { display: none; } /* Esconde barra no Chrome */
+        .carousel-container::-webkit-scrollbar { display: none; }
 
-        /* LINK CARD: Estilo Corrigido (Largura Fixa) */
+        /* LINK CARD */
         .project-card {
             display: flex;
             flex-direction: column;
             text-decoration: none;
             color: inherit;
             
-            width: 450px; /* Largura fixa, volta ao normal */
-            flex: 0 0 450px; /* Impede de esticar ou encolher */
-            min-height: 520px; /* Altura mínima para caber texto grande */
+            width: 450px;
+            flex: 0 0 450px;
+            min-height: 520px;
             
             background: white;
             border-radius: 20px;
@@ -134,7 +134,7 @@
             position: relative;
             cursor: pointer;
             text-align: left;
-            white-space: normal; /* Garante que o texto quebre de linha */
+            white-space: normal;
         }
 
         .project-card:hover { 
@@ -153,7 +153,7 @@
             padding: 25px; 
             display: flex;
             flex-direction: column;
-            flex-grow: 1; /* Preenche o resto do cartão */
+            flex-grow: 1;
         }
 
         .project-info h3 { font-size: 1.6rem; margin: 0 0 10px 0; color: var(--dark-bg); }
@@ -163,7 +163,7 @@
             color: var(--primary-color);
             font-weight: bold;
             font-size: 0.9rem;
-            margin-top: auto; /* Joga o botão para o fundo */
+            margin-top: auto;
             padding-top: 15px;
             display: inline-block;
         }
@@ -216,7 +216,7 @@
         <nav>
             <a href="/">Início</a>
             <a href="/#servicos">Serviços</a>
-            <a href="/#contato">Contato</a>
+            <a href="/#portfolio">Portfólio</a> <a href="/#contato">Contato</a>
         </nav>
     </header>
 
@@ -235,7 +235,7 @@
         </div>
     </section>
 
-    <section class="projects-section">
+    <section class="projects-section" id="portfolio">
         <h2>Cases de Sucesso</h2>
         <p>Clique em um projeto para ver os detalhes.</p>
 
@@ -245,7 +245,7 @@
             <div class="carousel-container" id="carousel">
                 
                 <a href="/cantinho.html" class="project-card">
-                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" class="project-img" alt="Arara de roupas limpa e moderna">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" class="project-img" alt="Interior aconchegante de uma loja de roupas">
                     <div class="project-info">
                         <h3>Cantinho da Moda</h3>
                         <p>Programa de uso local focado no controle integral das operações da loja.<br><br>A solução conta com aplicações avançadas de agentes de IA para revolucionar o atendimento ao cliente e oferecer suporte inteligente aos vendedores.</p>
@@ -299,7 +299,6 @@
         const btnNext = document.getElementById('btnNext');
         const btnPrev = document.getElementById('btnPrev');
         
-        // Atualizado para os novos 450px da largura do cartão
         const cardWidth = 450; 
         const gap = 40;        
         const scrollAmount = cardWidth + gap;
