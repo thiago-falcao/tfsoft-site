@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TFSoft | Soluções em Software</title>
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        :root {
+            --primary-color: #2563eb;
+            --whatsapp-green: #25D366;
+            --dark-bg: #0f172a;
+            --light-text: #f8fafc;
+        }
+
+        * { box-sizing: border-box; }
+
+        /* Ativa o deslizamento suave para links internos (como o menu Contato) */
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- CABEÇALHO --- */
+        header {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        header h1 { margin: 0; font-size: 1.5rem; }
+        nav a { color: var(--light-text); text-decoration: none; margin-left: 20px; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: var(--primary-color); }
+
+        /* --- HERO --- */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+        }
+        .hero h2 { font-size: 3rem; margin-bottom: 15px; }
+        .hero p { font-size: 1.25rem; max-width: 700px; margin: 0 auto 40px auto; color: #cbd5e1; }
+        
+        /* Botão WhatsApp - Efeito Ghost */
+        .btn-whatsapp {
+            background-color: transparent;
+            color: var(--whatsapp-green);
+            border: 2px solid var(--whatsapp-green);
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: all 0.3s ease-in-out;
+            margin-top: 20px;
+        }
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-green);
+            color: white;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* --- SERVIÇOS --- */
+        .container { max-width: 1100px; margin: 60px auto; padding: 0 20px; text-align: center; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: left; }
+        .card h3 { color: var(--primary-color); margin-top: 0; }
+
+        /* --- CARROSSEL INFINITO --- */
+        .projects-section {
+            padding: 80px 0;
+            text-align: center;
+            background-color: #e2e8f0;
+            position: relative;
+        }
+        .projects-section h2 { font-size: 2.5rem; margin-bottom: 10px; color: var(--dark-bg); }
+        .projects-section > p { margin-bottom: 40px; color: #64748b; }
+
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 40px;
+            overflow-x: auto;
+            padding: 40px 0;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            width: 100%;
+        }
+        .carousel-container::-webkit-scrollbar { display: none; }
+
+        /* LINK CARD: Estilo do Cartão Clicável */
+        .project-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            min-width: 600px;
+            height: 400px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .project-card:hover { 
+            transform: scale(1.02); 
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+        }
+
+        .project-img { width: 100%; height: 65%; object-fit: cover; }
+        .project-info { padding: 25px; text-align: left; }
+        .project-info h3 { font-size: 1.8rem; margin: 0 0 10px 0; color: var(--dark-bg); }
+        .project-info p { font-size: 1rem; color: #64748b; margin: 0; }
+        
+        .read-more {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        /* Botões de Navegação */
+        .nav-btn {
+            position: absolute;
+            background-color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 20;
+            font-size: 2rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .nav-btn:hover { background-color: var(--primary-color); color: white; transform: scale(1.1); }
+        .prev-btn { left: 30px; }
+        .next-btn { right: 30px; }
+
+        @media (max-width: 768px) {
+            .project-card { min-width: 85vw; height: auto; }
+            .nav-btn { display: none; }
+        }
+
+        /* --- CTA (Call to Action) ANTES DO RODAPÉ --- */
+        .cta-bottom {
+            text-align: center;
+            padding: 80px 20px;
+            background-color: white;
+        }
+        .cta-bottom h2 {
+            font-size: 2.2rem;
+            color: var(--dark-bg);
+            margin-bottom: 15px;
+        }
+        .cta-bottom p {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        /* --- RODAPÉ --- */
+        footer { background-color: var(--dark-bg) !important; color: #94a3b8; padding: 60px 20px 20px; }
+        .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-section h4 { color: white; margin-bottom: 20px; }
+        .footer-section a { display: block; color: #94a3b8; text-decoration: none; margin-bottom: 10px; }
+        .footer-section a:hover { color: var(--primary-color); }
+        .footer-bottom { text-align: center; border-top: 1px solid #1e293b; padding-top: 25px; margin-top: 40px;}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TFSoft</h1>
+        <nav>
+            <a href="/">Início</a>
+            <a href="/servicos">Serviços</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Software que impulsiona negócios</h2>
+        <p>Desenvolvemos sistemas sob medida e soluções de alta performance.</p>
+        <a href="https://wa.me/5511999999999" class="btn-whatsapp" target="_blank">📱 Falar no WhatsApp</a>
+    </section>
+
+    <section class="container">
+        <h2>O que fazemos</h2>
+        <div class="services-grid">
+            <div class="card"><h3>💻 Web</h3><p>Sistemas robustos.</p></div>
+            <div class="card"><h3>📱 Mobile</h3><p>Apps nativos.</p></div>
+            <div class="card"><h3>⚙️ API</h3><p>Integrações.</p></div>
+        </div>
+    </section>
+
+    <section class="projects-section">
+        <h2>Cases de Sucesso</h2>
+        <p>Clique em um projeto para ver os detalhes.</p>
+
+        <div class="carousel-wrapper">
+            <button class="nav-btn prev-btn" id="btnPrev">&#10094;</button>
+
+            <div class="carousel-container" id="carousel">
+                
+                <a href="/projeto.html" class="project-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" class="project-img">
+                    <div class="project-info">
+                        <h3>Dashboard Financeiro</h3>
+                        <p>Controle de ativos em tempo real para Fintechs.</p>
+                        <span class="read-more">Ver detalhes &rarr;</span>
+                    </div>
+                </a>
+
+                <a href="/projeto.html" class="project-card">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" class="project-img">
+                    <div class="project-info">
+                        <h3>Logística Inteligente</h3>
+                        <p>Rastreamento de frotas e roteirização.</p>
+                        <span class="read-more">Ver detalhes &rarr;</span>
+                    </div>
+                </a>
+
+                <a href="/projeto.html" class="project-card">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c54be3855485?auto=format&fit=crop&w=800&q=80" class="project-img">
+                    <div class="project-info">
+                        <h3>Marketplace B2B</h3>
+                        <p>Plataforma de conexão entre fornecedores.</p>
+                        <span class="read-more">Ver detalhes &rarr;</span>
+                    </div>
+                </a>
+
+                <a href="/projeto.html" class="project-card">
+                    <img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=800&q=80" class="project-img">
+                    <div class="project-info">
+                        <h3>Automação IoT</h3>
+                        <p>Controle remoto industrial via tablet.</p>
+                        <span class="read-more">Ver detalhes &rarr;</span>
+                    </div>
+                </a>
+            </div>
+
+            <button class="nav-btn next-btn" id="btnNext">&#10095;</button>
+        </div>
+    </section>
+
+    <section class="cta-bottom">
+        <h2>Pronto para iniciar seu projeto?</h2>
+        <p>Fale com um de nossos especialistas e descubra a melhor solução em software para sua empresa.</p>
+        <a href="https://wa.me/5511999999999?text=Olá!%20Cheguei%20ao%20fim%20do%20site%20e%20quero%20um%20orçamento." class="btn-whatsapp" target="_blank">
+           📱 Falar no WhatsApp
+        </a>
+    </section>
+
+    <footer id="contato">
+        <div class="footer-content">
+            <div class="footer-section"><h4>Sobre</h4><p>Transformamos complexidade em software.</p></div>
+            <div class="footer-section"><h4>Contato</h4><p>📧 contato@tfsoft.com.br</p></div>
+            <div class="footer-section"><h4>Links</h4><a href="#">LinkedIn</a></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2024 TFSoft.</p></div>
+    </footer>
+
+    <script>
+        const carousel = document.getElementById('carousel');
+        const btnNext = document.getElementById('btnNext');
+        const btnPrev = document.getElementById('btnPrev');
+        
+        const cardWidth = 600; 
+        const gap = 40;        
+        const scrollAmount = cardWidth + gap;
+
+        // Pega os cards originais e calcula a largura do bloco
+        const originalCards = Array.from(carousel.children);
+        const blockWidth = originalCards.length * scrollAmount;
+
+        // Clona para o final (Direita)
+        originalCards.forEach(item => {
+            const clone = item.cloneNode(true);
+            carousel.appendChild(clone);
+        });
+
+        // Clona para o início (Esquerda)
+        originalCards.slice().reverse().forEach(item => {
+            const clone = item.cloneNode(true);
+            carousel.insertBefore(clone, carousel.firstChild);
+        });
+
+        // Posiciona a rolagem no bloco original (meio) sem animar
+        carousel.style.scrollBehavior = 'auto';
+        carousel.scrollLeft = blockWidth;
+        
+        // Religa a animação
+        setTimeout(() => {
+            carousel.style.scrollBehavior = 'smooth';
+        }, 50);
+
+        // Ações de clique nos botões
+        btnNext.addEventListener('click', () => carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' }));
+        btnPrev.addEventListener('click', () => carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' }));
+
+        // Magia do loop infinito para ambos os lados
+        carousel.addEventListener('scroll', () => {
+            // Se rolar tudo para a esquerda
+            if (carousel.scrollLeft <= 5) {
+                carousel.style.scrollBehavior = 'auto';
+                carousel.scrollLeft += blockWidth;
+                carousel.style.scrollBehavior = 'smooth';
+            } 
+            // Se rolar tudo para a direita
+            else if (carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth - 5) {
+                carousel.style.scrollBehavior = 'auto';
+                carousel.scrollLeft -= blockWidth;
+                carousel.style.scrollBehavior = 'smooth';
+            } 
+        });
+    </script>
+</body>
+</html>
