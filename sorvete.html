@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto: Sorvete Goiano | TFSoft</title>
+    <style>
+        :root { --primary-color: #2563eb; --dark-bg: #0f172a; }
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; color: #333; }
+        
+        header { 
+            background: var(--dark-bg); color: white; padding: 1rem 2rem; 
+            display: flex; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        header a { color: white; text-decoration: none; margin-right: 20px; font-weight: bold; transition: color 0.3s; }
+        header a:hover { color: var(--primary-color); }
+
+        .project-header { background-color: white; padding: 60px 20px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+        .project-header h1 { font-size: 2.5rem; color: var(--dark-bg); margin-bottom: 10px; }
+        .tag { background: #dbeafe; color: var(--primary-color); padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; }
+
+        .content { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .main-image { width: 100%; height: 400px; object-fit: cover; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-bottom: 40px; }
+        
+        .text-block { background: white; padding: 40px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        h2 { color: var(--primary-color); margin-top: 0; }
+        p { line-height: 1.8; color: #475569; font-size: 1.1rem; }
+        ul { line-height: 1.8; color: #475569; font-size: 1.1rem; }
+
+        .back-btn { 
+            display: inline-flex; align-items: center; background: white; color: var(--dark-bg); 
+            padding: 10px 20px; border-radius: 8px; text-decoration: none; margin-bottom: 20px; 
+            font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: all 0.2s;
+        }
+        .back-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.15); color: var(--primary-color); }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/">&larr; Voltar para Início</a>
+        <span>TFSoft Portfolio</span>
+    </header>
+
+    <div class="project-header">
+        <span class="tag">Sistema, App Mobile & IA</span>
+        <h1>Sorvete Goiano</h1>
+        <p>Gestão de matriz, vendas itinerantes e suporte inteligente.</p>
+    </div>
+
+    <div class="content">
+        <a href="/#projetos" class="back-btn" onclick="window.history.back(); return false;">&larr; Voltar aos Projetos</a>
+        
+        <img src="https://images.unsplash.com/photo-1557142046-c704a3adf364?auto=format&fit=crop&w=1200&q=80" class="main-image" alt="Sorvetes artesanais">
+        
+        <div class="text-block">
+            <h2>O Desafio</h2>
+            <p>A "Sorvete Goiano" opera com uma matriz de produção e dezenas de carrinhos/vendedores itinerantes pelas ruas. Eles precisavam de um sistema para a base (parecido com o controle de loja local) e uma forma dos vendedores na rua registrarem vendas sem depender de sinal 4G.</p>
+            
+            <h2>A Solução TFSoft</h2>
+            <p>Construímos um ecossistema completo em duas frentes:</p>
+            <ul>
+                <li><strong>Sistema de Matriz:</strong> Controle de produção, estoque de insumos e fechamento financeiro robusto rodando localmente na fábrica.</li>
+                <li><strong>Aplicativo Mobile Offline-First:</strong> Um app nativo para o celular dos vendedores que permite registrar todas as vendas nas rotas mesmo sem internet. Quando o celular detecta rede (ou ao retornar à matriz), ele sincroniza os dados automaticamente.</li>
+            </ul>
+
+            <h2>O Poder da Inteligência Artificial</h2>
+            <p>Implementamos agentes de IA para escalar as operações e reduzir gargalos humanos:</p>
+            <ul>
+                <li><strong>Suporte a Clientes:</strong> Atendimento via chat e WhatsApp respondendo sobre sabores disponíveis, preços de atacado e agendamento de eventos, desafogando a equipe da matriz.</li>
+                <li><strong>Assistente do Vendedor:</strong> O app conta com uma IA que analisa o histórico da rota e o clima do dia, auxiliando o vendedor com estimativas de qual sabor levar a mais e os melhores pontos de parada.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

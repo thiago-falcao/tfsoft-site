@@ -29,10 +29,7 @@
         }
 
         /* --- COMPENSAÇÃO DO CABEÇALHO FIXO --- */
-        /* Diz ao navegador para parar de rolar 100px antes, deixando o título visível */
-        section[id], footer[id] {
-            scroll-margin-top: 100px; 
-        }
+        section[id], footer[id] { scroll-margin-top: 100px; }
 
         /* --- CABEÇALHO --- */
         header {
@@ -63,7 +60,6 @@
         .hero h2 { font-size: 3rem; margin-bottom: 15px; }
         .hero p { font-size: 1.25rem; max-width: 700px; margin: 0 auto 40px auto; color: #cbd5e1; }
         
-        /* Botão WhatsApp - Efeito Ghost */
         .btn-whatsapp {
             background-color: transparent;
             color: var(--whatsapp-green);
@@ -114,26 +110,31 @@
             overflow-x: auto;
             padding: 40px 0;
             scroll-behavior: smooth;
-            scrollbar-width: none;
+            scrollbar-width: none; /* Esconde barra no Firefox */
             width: 100%;
         }
-        .carousel-container::-webkit-scrollbar { display: none; }
+        .carousel-container::-webkit-scrollbar { display: none; } /* Esconde barra no Chrome */
 
-        /* LINK CARD: Estilo do Cartão Clicável */
+        /* LINK CARD: Estilo Corrigido (Largura Fixa) */
         .project-card {
-            display: block;
+            display: flex;
+            flex-direction: column;
             text-decoration: none;
             color: inherit;
-            min-width: 600px;
-            height: 400px;
+            
+            width: 450px; /* Largura fixa, volta ao normal */
+            flex: 0 0 450px; /* Impede de esticar ou encolher */
+            min-height: 520px; /* Altura mínima para caber texto grande */
+            
             background: white;
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 15px 30px rgba(0,0,0,0.15);
             transition: transform 0.3s, box-shadow 0.3s;
             position: relative;
-            flex-shrink: 0;
             cursor: pointer;
+            text-align: left;
+            white-space: normal; /* Garante que o texto quebre de linha */
         }
 
         .project-card:hover { 
@@ -141,16 +142,29 @@
             box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
         }
 
-        .project-img { width: 100%; height: 65%; object-fit: cover; }
-        .project-info { padding: 25px; text-align: left; }
-        .project-info h3 { font-size: 1.8rem; margin: 0 0 10px 0; color: var(--dark-bg); }
-        .project-info p { font-size: 1rem; color: #64748b; margin: 0; }
+        .project-img { 
+            width: 100%; 
+            height: 220px; 
+            object-fit: cover; 
+            flex-shrink: 0;
+        }
+        
+        .project-info { 
+            padding: 25px; 
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; /* Preenche o resto do cartão */
+        }
+
+        .project-info h3 { font-size: 1.6rem; margin: 0 0 10px 0; color: var(--dark-bg); }
+        .project-info p { font-size: 0.95rem; color: #64748b; margin: 0; line-height: 1.6; }
         
         .read-more {
             color: var(--primary-color);
             font-weight: bold;
             font-size: 0.9rem;
-            margin-top: 10px;
+            margin-top: auto; /* Joga o botão para o fundo */
+            padding-top: 15px;
             display: inline-block;
         }
 
@@ -173,30 +187,18 @@
             transition: all 0.2s;
         }
         .nav-btn:hover { background-color: var(--primary-color); color: white; transform: scale(1.1); }
-        .prev-btn { left: 30px; }
-        .next-btn { right: 30px; }
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
 
         @media (max-width: 768px) {
-            .project-card { min-width: 85vw; height: auto; }
+            .project-card { width: 85vw; flex: 0 0 85vw; }
             .nav-btn { display: none; }
         }
 
-        /* --- CTA (Call to Action) ANTES DO RODAPÉ --- */
-        .cta-bottom {
-            text-align: center;
-            padding: 80px 20px;
-            background-color: white;
-        }
-        .cta-bottom h2 {
-            font-size: 2.2rem;
-            color: var(--dark-bg);
-            margin-bottom: 15px;
-        }
-        .cta-bottom p {
-            font-size: 1.1rem;
-            color: #64748b;
-            margin-bottom: 30px;
-        }
+        /* --- CTA --- */
+        .cta-bottom { text-align: center; padding: 80px 20px; background-color: white; }
+        .cta-bottom h2 { font-size: 2.2rem; color: var(--dark-bg); margin-bottom: 15px; }
+        .cta-bottom p { font-size: 1.1rem; color: #64748b; margin-bottom: 30px; }
 
         /* --- RODAPÉ --- */
         footer { background-color: var(--dark-bg) !important; color: #94a3b8; padding: 60px 20px 20px; }
@@ -242,41 +244,33 @@
 
             <div class="carousel-container" id="carousel">
                 
-                <a href="/projeto.html" class="project-card">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" class="project-img">
+                <a href="/cantinho.html" class="project-card">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" class="project-img" alt="Arara de roupas limpa e moderna">
                     <div class="project-info">
-                        <h3>Dashboard Financeiro</h3>
-                        <p>Controle de ativos em tempo real para Fintechs.</p>
+                        <h3>Cantinho da Moda</h3>
+                        <p>Programa de uso local focado no controle integral das operações da loja.<br><br>A solução conta com aplicações avançadas de agentes de IA para revolucionar o atendimento ao cliente e oferecer suporte inteligente aos vendedores.</p>
                         <span class="read-more">Ver detalhes &rarr;</span>
                     </div>
                 </a>
 
-                <a href="/projeto.html" class="project-card">
-                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" class="project-img">
+                <a href="/assembleia.html" class="project-card">
+                    <img src="https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=800&q=80" class="project-img" alt="Membros da Assembleia">
                     <div class="project-info">
-                        <h3>Logística Inteligente</h3>
-                        <p>Rastreamento de frotas e roteirização.</p>
+                        <h3>Assembleia de Deus</h3>
+                        <p>Aplicação web fluida e otimizada para navegadores mobile.<br><br>Automatiza o registro de presença, coordena e realiza sorteios de forma transparente, e atua como mural interativo de atividades semanais.</p>
                         <span class="read-more">Ver detalhes &rarr;</span>
                     </div>
                 </a>
 
-                <a href="/projeto.html" class="project-card">
-                    <img src="https://images.unsplash.com/photo-1504384308090-c54be3855485?auto=format&fit=crop&w=800&q=80" class="project-img">
+                <a href="/sorvete.html" class="project-card">
+                    <img src="https://images.unsplash.com/photo-1557142046-c704a3adf364?auto=format&fit=crop&w=800&q=80" class="project-img" alt="Sorvetes artesanais">
                     <div class="project-info">
-                        <h3>Marketplace B2B</h3>
-                        <p>Plataforma de conexão entre fornecedores.</p>
+                        <h3>Sorvete Goiano</h3>
+                        <p>Sistema robusto para a matriz, expandido com um aplicativo mobile nativo para registro offline de vendas itinerantes.<br><br>Utiliza agentes de IA para otimizar o atendimento ao cliente e munir os vendedores com suporte tático nas rotas.</p>
                         <span class="read-more">Ver detalhes &rarr;</span>
                     </div>
                 </a>
 
-                <a href="/projeto.html" class="project-card">
-                    <img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=800&q=80" class="project-img">
-                    <div class="project-info">
-                        <h3>Automação IoT</h3>
-                        <p>Controle remoto industrial via tablet.</p>
-                        <span class="read-more">Ver detalhes &rarr;</span>
-                    </div>
-                </a>
             </div>
 
             <button class="nav-btn next-btn" id="btnNext">&#10095;</button>
@@ -305,7 +299,8 @@
         const btnNext = document.getElementById('btnNext');
         const btnPrev = document.getElementById('btnPrev');
         
-        const cardWidth = 600; 
+        // Atualizado para os novos 450px da largura do cartão
+        const cardWidth = 450; 
         const gap = 40;        
         const scrollAmount = cardWidth + gap;
 
@@ -340,13 +335,11 @@
 
         // Magia do loop infinito para ambos os lados
         carousel.addEventListener('scroll', () => {
-            // Se rolar tudo para a esquerda
             if (carousel.scrollLeft <= 5) {
                 carousel.style.scrollBehavior = 'auto';
                 carousel.scrollLeft += blockWidth;
                 carousel.style.scrollBehavior = 'smooth';
             } 
-            // Se rolar tudo para a direita
             else if (carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth - 5) {
                 carousel.style.scrollBehavior = 'auto';
                 carousel.scrollLeft -= blockWidth;

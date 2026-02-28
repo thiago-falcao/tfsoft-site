@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto: Cantinho da Moda | TFSoft</title>
+    <style>
+        :root { --primary-color: #2563eb; --dark-bg: #0f172a; }
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; color: #333; }
+        
+        header { 
+            background: var(--dark-bg); color: white; padding: 1rem 2rem; 
+            display: flex; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        header a { color: white; text-decoration: none; margin-right: 20px; font-weight: bold; transition: color 0.3s; }
+        header a:hover { color: var(--primary-color); }
+
+        .project-header { background-color: white; padding: 60px 20px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+        .project-header h1 { font-size: 2.5rem; color: var(--dark-bg); margin-bottom: 10px; }
+        .tag { background: #dbeafe; color: var(--primary-color); padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; }
+
+        .content { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .main-image { width: 100%; height: 400px; object-fit: cover; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-bottom: 40px; }
+        
+        .text-block { background: white; padding: 40px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        h2 { color: var(--primary-color); margin-top: 0; }
+        p { line-height: 1.8; color: #475569; font-size: 1.1rem; }
+        ul { line-height: 1.8; color: #475569; font-size: 1.1rem; }
+
+        .back-btn { 
+            display: inline-flex; align-items: center; background: white; color: var(--dark-bg); 
+            padding: 10px 20px; border-radius: 8px; text-decoration: none; margin-bottom: 20px; 
+            font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: all 0.2s;
+        }
+        .back-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.15); color: var(--primary-color); }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/">&larr; Voltar para Início</a>
+        <span>TFSoft Portfolio</span>
+    </header>
+
+    <div class="project-header">
+        <span class="tag">Sistema Local & IA</span>
+        <h1>Cantinho da Moda</h1>
+        <p>Gestão completa de loja física potencializada por Inteligência Artificial.</p>
+    </div>
+
+    <div class="content">
+        <a href="/#projetos" class="back-btn" onclick="window.history.back(); return false;">&larr; Voltar aos Projetos</a>
+        
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" class="main-image" alt="Interior da loja Cantinho da Moda">
+        
+        <div class="text-block">
+            <h2>O Desafio</h2>
+            <p>A loja "Cantinho da Moda" precisava de uma solução que funcionasse de forma rápida e local nos computadores do caixa para gerenciar estoque, vendas e fluxo de clientes, sem depender de internet o tempo todo.</p>
+            
+            <h2>A Solução TFSoft</h2>
+            <p>Desenvolvemos um software desktop ultrarrápido focado em performance local. O sistema abrange tudo o que a loja precisa, desde controle de inventário por código de barras até o fechamento de caixa diário.</p>
+            
+            <h2>Diferencial: Agentes de IA</h2>
+            <p>Para colocar a loja no futuro do varejo, integramos **Agentes de Inteligência Artificial** diretamente no fluxo de trabalho:</p>
+            <ul>
+                <li><strong>Para os Vendedores:</strong> A IA analisa o histórico de compras do cliente no momento da venda e sugere peças que combinam, aumentando o ticket médio.</li>
+                <li><strong>Atendimento Automático:</strong> Um agente conversacional integrado ao WhatsApp da loja para tirar dúvidas frequentes sobre tamanhos, horários e disponibilidade de peças, 24 horas por dia.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
